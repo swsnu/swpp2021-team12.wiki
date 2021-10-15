@@ -209,5 +209,5 @@ In the “ClubSearch” page, given an input on search, when the user clicks on 
 When the user clicks on one of the clubs, then the user should go to the “ClubDetail” page of the club.   
 In the “ClubDetail”, when the user clicks on the “Join” button, then a request for joining the club should be sent to the host of the club.   
 
-# User Interface Requirements   
-
+# User Interface Requirements  
+![MeetHub_UI](https://user-images.githubusercontent.com/30401396/137477100-566e5c1d-a26f-4d94-a33f-82a76d724aa5.png)
