@@ -6,7 +6,7 @@
 
 # Document Revision History
 	Rev. 1.0 2021-10-15 - initial version
-        Rev. 1.1 2021-10-24 - Updated UI
+    Rev. 1.1 2021-10-24 - Updated UI
 
 # Customer
 
