@@ -4,8 +4,9 @@
     First, you can share your room with your friends. Make or join a club, and register your room. It will appear on the map and club members can make a reservation for hanging out with you. At the same time, you can also find your friend’s room and do the same things.   
     Second, you can find your mates on MeetHub. For example, you may want to order a delivery food. If you live alone, the delivery fee and lowest-price for an order are very burdensome. Then you can gather your mates like you on MeetHub. Make a meeting and let other people around you find your meeting on the map. Not only for delivery, but also for whatever you wanna share together, you can make an ‘offer’ to gather your mates.   
 
-# Document Division History
+# Document Revision History
 	Rev. 1.0 2021-10-15 - initial version
+        Rev. 1.1 2021-10-24 - Updated UI
 
 # Customer
 
@@ -210,4 +211,4 @@ When the user clicks on one of the clubs, then the user should go to the “Club
 In the “ClubDetail”, when the user clicks on the “Join” button, then a request for joining the club should be sent to the host of the club.   
 
 # User Interface Requirements  
-![MeetHub_UI](https://user-images.githubusercontent.com/30401396/137477100-566e5c1d-a26f-4d94-a33f-82a76d724aa5.png)
+![image](https://user-images.githubusercontent.com/30401396/138564337-39b9fb8c-4d6b-4b60-bfe1-92416a258575.png)
