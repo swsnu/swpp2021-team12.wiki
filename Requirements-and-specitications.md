@@ -20,6 +20,7 @@ For those who just want people to share, hangout with, etc.
  There are already several meeting services, like Tinder, Naver Band, Somoim.  All of them are mainly focused on friendship. We focus on the people’s ‘needs’. There are several problems that only some strangers can solve. If you want to eat sushi, which is too expensive to eat alone but your friends don’t like, how could you eat it? The answer is simple: eat with someone who likes it. The answer might be simple, but implementing it is somewhat different. MeetHub can provide solutions for those problems. Just make a ‘bubble’ on a map, which we call ‘Meeting’. You can just look around, you can see a lot of meetings going on nearby. You can gather people, make a club for a common objective. Our goal is to provide people to other people, a simple but not easy-to-get solution for our daily problems. Of course, friendship is one of them. It’s hard to decide where to hang out with your friends every time. You can register your room and let them know that they can come and hang out. MeetHub is not just for meeting strangers. 
 
 # User Stories
+```
 Feature: Sign up - Sprint 2   
 Actors: User who wants to gather people   
 	Precondition: User is not Registered   
@@ -35,7 +36,8 @@ The user is already logged in.
 	Acceptance Test:   
 		User fills out all the input fields and clicks on the “CONFIRM” button   
 		Then the user should see “You are Registered” and go to “SignIn” page   
-
+```
+```
 Feature: Sign in - Sprint 2   
 Actors: User who is registered but not logged in   
 	Precondition: User is not logged in   
@@ -49,7 +51,8 @@ The user is logged in now.
 	Acceptance Test:   
 User fill out all the input fields and click on the “SIGNIN” button   
 Then the user should go to “MainPage” page   
-
+```
+```
 Feature: Register your room - Sprint 3   
 Actors: User who want to invite some people   
 Precondition:    
@@ -68,7 +71,8 @@ Acceptance Test:
 The host must fill out the title field and set the valid address   
 When the host clicks on the “CONFIRM” button   
 Then the host should see “Register Success”   
-
+```
+```
 Feature: Share your room - Sprint 3   
 Actors: User who already registered one’s own room.   
 Precondition:    
@@ -92,7 +96,8 @@ Given an edited title or description or capacity in the “MyRoomEdit” page, W
 When the user clicks on the “PENDING REQUEST” button, the user should go to the “MyRoomPending” page.   
 When the user clicks on the “ACCEPT” button or “REFUSE” button of a request, then the request should be accepted or refused. If accepted, the information(time, number of people) of the date in the calendar should be changed.   
 When the user clicks on the “DELETE” button, then the room information should be deleted.   
-
+```
+```
 Feature: Find shared room and make a reservation - Sprint 3   
 Actors: User who wants to go to a shared room.   
 Precondition:    
@@ -114,7 +119,8 @@ The day changed to be not available before the user sends a request.
 When the user clicks on the available day on the calendar, input request content and select the time, then the user should send a request to the room owner.   
 Given an input comment, when the user clicks on the “CONFIRM” button, then the comment should be posted.   
 When the user clicks on the “DELETE” button, then the comment should be deleted.   
-
+```
+```
 Feature: Create Meeting - Sprint 2   
 Actors: The user who wants to create a meeting.   
 Precondition: The user has to be logged in.   
@@ -131,7 +137,8 @@ Acceptance Test:
 Given the user has fill out title and content properly and set a proper scope and valid location   
 When the user clicks on the “CONFIRM” button   
 Then the user should see “Meeting has been created”   
-
+```
+```
 Feature : Join a Meeting - Sprint 2   
 Actors : User who want to join a meeting   
 Precondition : User has to be logged in   
@@ -146,7 +153,8 @@ A user tries to join a meeting but the meeting expires at the same time.
 	Acceptance tests:   
 When multiple requests are coming almost at the same time, the backend server should list them in a proper order.   
 When a user tries to join a deleted or expired meeting, user should be warned as “This meeting is closed”   
-
+```
+```
 Feature : Search Meetings - Sprint 2   
 Actors : User who want to search meetings   
 Precondition : User has to be logged in   
@@ -158,7 +166,8 @@ Clicking the button makes a pop-up. It contains 3 fields; Location, Time, and #T
 There is no meeting fulfilling the filter requirements.   
 	Acceptance tests :    
 If there is no meeting fulfilling the filter requirements, the result of the search should be an empty list of meetings.   
-
+```
+```
 Feature: Create a Club - Sprint 4   
 	Actors: User who want to make a club   
 	Precondition: User has to be registered be logged in   
@@ -173,7 +182,8 @@ If the same club title exists.
 Given the user has filled out all the required fields and the title is a unique one.   
 When the user clicks on the “CONFIRM” button   
 Then the user should see “New Club successfully created.”   
-
+```
+```
 Feature: Manage a Club - Sprint 4   
 Actors: User who is a host of the club   
 Precondition: User already made a club, and there are some join requests.   
@@ -193,7 +203,8 @@ When the host clicks on the “PENDING APPLICANT” button, moves to “ClubPend
 When the host clicks on the “KICK” button on the “user B” in the member list, “user B” should be deleted from the member list.   
 After clicking the confirm button, the user should see “Successfully Changed.”   
 Then access “ClubEdit” page one more time, click on the “DELETE” button then user should come back to the “ClubList” page, deleted club should not be shown.   
-
+```
+```
 Feature: Join a club - Sprint 4   
 Actors: The user who wants to join a club   
 Precondition: The user has to be logged in, there are some clubs that the user hasn’t joined.   
@@ -209,6 +220,6 @@ The user can click the “Join” button to send a request.
 In the “ClubSearch” page, given an input on search, when the user clicks on the “SEARCH” button, then the corresponding search result should be shown.   
 When the user clicks on one of the clubs, then the user should go to the “ClubDetail” page of the club.   
 In the “ClubDetail”, when the user clicks on the “Join” button, then a request for joining the club should be sent to the host of the club.   
-
+```
 # User Interface Requirements  
 ![image](https://user-images.githubusercontent.com/30401396/138564337-39b9fb8c-4d6b-4b60-bfe1-92416a258575.png)
