@@ -1,7 +1,7 @@
 # Design and Planning
 
 # Document Revision History
--Rev. 1.0 2021-10-24 - initial version
+    -Rev. 1.0 2021-10-24 - initial version
 
 # Members
 Kang HwiHyun.   
