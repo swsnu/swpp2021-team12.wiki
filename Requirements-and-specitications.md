@@ -7,6 +7,7 @@
 # Document Revision History
 	Rev. 1.0 2021-10-15 - initial version
     Rev. 1.1 2021-10-24 - Updated UI
+    Rev 1.2 2021-10-30 - Updated Sign in & up user story; Maintaining session. Blocking user not signed_in
 
 # Customer
 
@@ -51,6 +52,35 @@ The user is logged in now.
 	Acceptance Test:   
 User fill out all the input fields and click on the “SIGNIN” button   
 Then the user should go to “MainPage” page   
+```
+```
+Feature: Blocking user not signed-in - Sprint 2   
+Actors: User who is not logged in but trying to access other pages.   
+	Precondition: User is not logged in     
+	Trigger: Go to any pages   
+	Scenario:   
+Alert appears saying "You are logged out; Please log in first to enjoy MeetHub" like message.   
+User should be sent back to the sign in page.   
+	Exception:    
+Another log in session is found by trash cookie.     
+	Acceptance Test:   
+Make sure user is logged out by signing in and clicking log out button.   
+Try to go to main page. User should see alert and go back to sign in page.   
+```
+```
+Feature: Maintaining Sign in - Sprint 2   
+Actors: User who is logged in.  
+	Precondition: User is logged in     
+	Trigger: Refresh page    
+	Scenario:   
+Logged in user refreshed the page and find out session is maintained.    
+	Exception:    
+Session is expired.   
+Program considers a user is not logged in as the session information is coming late.   
+	Acceptance Test:   
+User Log in by one's account    
+Then the user refreshed the page.   
+User should find out the log in session is maintained.     
 ```
 ```
 Feature: Register your room - Sprint 3   
