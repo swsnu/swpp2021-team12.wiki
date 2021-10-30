@@ -171,7 +171,7 @@ Then the user should see “Meeting has been created”
 ```
 Feature : Join a Meeting - Sprint 2   
 Actors : User who want to join a meeting   
-Precondition : User has to be logged in   
+Precondition : User has to be logged in, not belongs to the meeting   
 Trigger : User clicks on the “JOIN” button in the “MeetingDetail” page or in the Pop-up of one of the “MainPage” page bubbles.   
 Scenario :    
 In the Meeting Detail Page or in the Pop-up of the main page’s bubble, it displays title, description, and “JOIN” button.   
@@ -183,6 +183,20 @@ A user tries to join a meeting but the meeting expires at the same time.
 	Acceptance tests:   
 When multiple requests are coming almost at the same time, the backend server should list them in a proper order.   
 When a user tries to join a deleted or expired meeting, user should be warned as “This meeting is closed”   
+```
+```
+Feature : Quit a meeting - Sprint 2
+Actors : User who want to quit a meeting
+Precondition : User has to be logged in, already joined the meeting
+Trigger : User clicks on the "QUIT" button in the "MeetingDetail" page or in the Pop-up of one of the "MainPage" page bubbles.
+Scenario :
+In the MeetingDetail page or in the Pop-up of the MainPage's bubble, it displays title, description, and "QUIT" button.
+Clicking the "QUIT" button makes the user quit the meeting.
+Exceptions:
+A user tries to quit a meeting but the host deletes the meeting at the same time.
+A user tries to quit a meeting but the meeting expires at the same time.
+Acceptance tests:
+When a user tries to quit a deleted or expired meeting, user should be warned as "This meeting is closed"
 ```
 ```
 Feature : Search Meetings - Sprint 2   
