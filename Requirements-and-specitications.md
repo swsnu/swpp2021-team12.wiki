@@ -7,7 +7,8 @@
 # Document Revision History
 	Rev. 1.0 2021-10-15 - initial version
     Rev. 1.1 2021-10-24 - Updated UI
-    Rev 1.2 2021-10-30 - Updated Sign in & up user story; Maintaining session. Blocking user not signed_in
+    Rev. 1.2 2021-10-30 - Updated Sign in & up user story; Maintaining session. Blocking user not signed_in
+                          Created Quit meeting user story; QUIT the meeting already joined
 
 # Customer
 
