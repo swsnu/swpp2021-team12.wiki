@@ -30,7 +30,7 @@ Rectangle stands for entity set, diamond stands for relationship. Numbers on eac
 
 Below is a relation schema diagram based on the E-R diagram above. It contains methods of each model.
 
-![image](https://user-images.githubusercontent.com/30401396/138563955-e8f80273-204c-4a6a-a868-300a07a4c681.png)
+![image](https://user-images.githubusercontent.com/30401396/140332128-6a929c65-19cf-4210-b2d6-bbde7cccd4fa.png)
 
 
 
@@ -412,7 +412,7 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
  We divided our project into 6 sections ; sign in/up, meetings, clubs, profile and rooms, and map APIs. Definitely sign in/up has the highest priority, followed by meetings, which is our core feature. Since we need Kakao map APIs to make our meetings features, it also has high priority. But to get a developer API key, we need our domain. We will try to get it ASAP.    
  Clubs feature comes after meetings. Since profile and rooms are related, we will develop both at the same time. So we will try to complete sign in/up and core features of meetings without map APIs in Sprint 2. And we will develop our clubs features in Sprint 3. Rooms and profile will be developed in Sprint 4,5. Map APIs will be integrated ASAP.   
 
-![ImplementationPlan1023](https://user-images.githubusercontent.com/30401396/138564087-2b36d168-76e2-4744-8ea5-1b9800625ac6.jpg)
+![ImplementationPlan1104](https://user-images.githubusercontent.com/30401396/140332020-ca16692e-e016-45d8-b98c-84d7e5968725.jpg)
 
 
  We estimated the difficulties and time consumption of each section from 1 to 5.
