@@ -448,9 +448,9 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 |Meetings|Create and edit a meeting|2|3h|2|김준오||
 |Meetings|Showing list and filtering the list|3|6h|2|차승빈||
 |Meetings|Join and cancel a meeting. Show the list of meetings which I applied for.|4|8h|2|이의진, 김준오|dealing with special case like deleting a meeting while joining in backend|
-|Profile&Rooms|Show and edit my profile|5|6h|3,4|차승빈|Photo|
+|Profile&Rooms|Show and edit my profile|5|6h|3,4|강휘현|Photo|
 |Profile&Rooms|Show, register, and edit my room|5|10h+|3.4|김준오|Calendar. Map for pinpoint|
-|Profile&Rooms|Accept or reject My room’s requests|5|6h|3,4|이의진, 강휘현||
+|Profile&Rooms|Accept or reject My room’s requests|5|6h|3,4|이의진, 차승빈||
 |Clubs|Create and manage a club|3|10h|4,5|차승빈|dealing with pending requests in backend|
 |Clubs|Showing list of the clubs which current user joined.|3|4h|4,5|강휘현||
 |Clubs|Join or quit a club|4|8h|4,5|이의진|dealing with special case like deleting a club while joining in backend|
