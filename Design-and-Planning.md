@@ -401,11 +401,34 @@ delete_room(host_id:integer) -> Promise<boolean> : call Backend room API and del
 
 ## Backend Design
 Based on the MVC architecture above, we designed our RESTful API as shown below.
-![image](https://user-images.githubusercontent.com/30401396/138563800-402dac39-8ac0-45bd-9e9c-9d0cfdca2a07.png)
-![image](https://user-images.githubusercontent.com/30401396/138563821-7bb76935-abc5-4663-9053-13f64a2ff475.png)
-![image](https://user-images.githubusercontent.com/30401396/138563833-0bea76bf-5e9b-4a5f-9950-928b5bc55392.png)
-![image](https://user-images.githubusercontent.com/30401396/138563851-61990879-8f47-4563-94e7-86c4cbc7fba5.png)
-
+|**model**|**api**|**get**|**post**|**put**|**delete**|
+|---|---|---|---|---|---|
+|**user**|/user/signup||create new user|||
+||/user/signin||login|||
+||/user/signout|log out||||
+||/user/:id|get a specific user info||||
+|**Meeting**|/meeting|get a whole meetings list|create a new meeting|||
+||/meeting/:id|get a specific meeting info||edit the meeting|delete the meeting|
+||/meeting|author|:author_id|get a meetings list by author||||
+|**Club**|/club|get a whole clubs list|create a new club|||
+||/club/:id|get a specific club info||edit the club info|delete the club|
+||/club/leader/:leader_id|get a specific clubs list info by leader_id||||
+||/club/user/:user_id|get a clubs list by user_id||||
+|**Room**|/room||create a new room|||
+||/room/:id|get a specific room info||||
+||/room/host/:host_id|get a specific room info by host_id||edit the room info|delete the room|
+|**Photo**|/photo||create a new photo|||
+||/photo/:id|get a specific photo||edit the photo|delete the photo|
+|**Comment**|/comment||create a new comment|||
+||/comment/:id|get a specific comment||edit the comment|delete the comment|
+||/comment/room/:room_id|get a room comments list by room_id||||
+||/comment/meeting/:meeting_id|get a meeting comments list by meeting_id||||
+|**RequestToClub**|/requestToClub||create a new user-club pair|||
+||/requestToClub/user/:user_id|get a user-club pairs list by user_id||delete the user-club pair||
+||/requestToClub/club/:club_id|get a user-club pairs list by club_id||delete the user-club pair||
+|**RequestToRoom**|/requestToRoom||create a new user-room pair|||
+||/requestToRoom/user/:user_id|get a user-room pairs list by user_id||delete the user-room pair||
+||/requestToRoom/room/:room_id|get a user-room pairs list by room_id||delete the user-room pair||
 
 
 # Implementation Plan
