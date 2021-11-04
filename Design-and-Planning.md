@@ -3,6 +3,7 @@
 # Document Revision History
     -Rev. 1.0 2021-10-24 - initial version
     -Rev. 1.0.1 -Revision on minor typo
+    -Rev. 1.1 Revised Meeting Model; add time field. Backend Design; signup, signin, and signout to User model. Implmentation Plan; Profile& Rooms to Sprint 3,4. Clubs to 4,5. 
 
 # Members
 Kang HwiHyun.   
@@ -450,10 +451,10 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 |Profile&Rooms|Show and edit my profile|5|6h|3,4|차승빈|Photo|
 |Profile&Rooms|Show, register, and edit my room|5|10h+|3.4|김준오|Calendar. Map for pinpoint|
 |Profile&Rooms|Accept or reject My room’s requests|5|6h|3,4|이의진, 강휘현||
-|Clubs|Create and manage a club|3|10h|5|차승빈|dealing with pending requests in backend|
-|Clubs|Showing list of the clubs which current user joined.|3|4h|5|강휘현||
-|Clubs|Join or quit a club|4|8h|5|이의진|dealing with special case like deleting a club while joining in backend|
-|Clubs|Search a club by keyword|3|8h|5|김준오||
+|Clubs|Create and manage a club|3|10h|4,5|차승빈|dealing with pending requests in backend|
+|Clubs|Showing list of the clubs which current user joined.|3|4h|4,5|강휘현||
+|Clubs|Join or quit a club|4|8h|4,5|이의진|dealing with special case like deleting a club while joining in backend|
+|Clubs|Search a club by keyword|3|8h|4,5|김준오||
 |Map APIs|Show nearby meetings and rooms in Main page|5|1d|ASAP|김준오, 차승빈|Showing and modifying map|
 |Map APIs|Show map in which a user can pinpoint a place|5|1d|ASAP|이의진, 강휘현|Showing and modifying map|
 
