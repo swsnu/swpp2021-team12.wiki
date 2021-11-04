@@ -439,8 +439,24 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 
 
  We estimated the difficulties and time consumption of each section from 1 to 5.
+|Section|Feature|Difficulty|Time|Sprint|Person|Challenge|
+|---|---|---|---|---|---|---|
+|Sign Up|Sign up and go to Main Page|1|1h|2|강휘현||
+|Sign In|Sign in and go to Main Page|1|1h|2|강휘현||
+|Meetings|Main Page without map|2|3h|2|강휘현||
+|Meetings|Create and edit a meeting|2|3h|2|김준오||
+|Meetings|Showing list and filtering the list|3|6h|2|차승빈||
+|Meetings|Join and cancel a meeting. Show the list of meetings which I applied for.|4|8h|2|이의진, 김준오|dealing with special case like deleting a meeting while joining in backend|
+|Profile&Rooms|Show and edit my profile|5|6h|3,4|차승빈|Photo|
+|Profile&Rooms|Show, register, and edit my room|5|10h+|3.4|김준오|Calendar. Map for pinpoint|
+|Profile&Rooms|Accept or reject My room’s requests|5|6h|3,4|이의진, 강휘현||
+|Clubs|Create and manage a club|3|10h|5|차승빈|dealing with pending requests in backend|
+|Clubs|Showing list of the clubs which current user joined.|3|4h|5|강휘현||
+|Clubs|Join or quit a club|4|8h|5|이의진|dealing with special case like deleting a club while joining in backend|
+|Clubs|Search a club by keyword|3|8h|5|김준오||
+|Map APIs|Show nearby meetings and rooms in Main page|5|1d|ASAP|김준오, 차승빈|Showing and modifying map|
+|Map APIs|Show map in which a user can pinpoint a place|5|1d|ASAP|이의진, 강휘현|Showing and modifying map|
 
-![image](https://user-images.githubusercontent.com/30401396/138563860-278399fd-0639-4cf7-9e53-c382eeb4f1de.png)
 
 
 # Testing Plan
