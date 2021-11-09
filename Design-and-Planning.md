@@ -410,8 +410,8 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 ||/user/:id|get a specific user info||||
 |**Meeting**|/meeting|get a whole meetings list|create a new meeting|||
 ||/meeting/:id|get a specific meeting info||edit the meeting|delete the meeting|
-||/meeting/:id/toggle|join or quit the meeting||||
-||/meeting/author/:author_id|||get a meetings list by author||
+||/meeting/:id/toggle|||join or quit the meeting||
+||/meeting/author/:author_id|get a meetings list by author||||
 |**Club**|/club|get a whole clubs list|create a new club|||
 ||/club/:id|get a specific club info||edit the club info|delete the club|
 ||/club/leader/:leader_id|get a specific clubs list info by leader_id||||
