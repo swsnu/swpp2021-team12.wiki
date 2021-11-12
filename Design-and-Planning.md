@@ -3,8 +3,8 @@
 # Document Revision History
     -Rev. 1.0 2021-10-24 - initial version
     -Rev. 1.0.1 -Revision on minor typo
-    -Rev. 1.1 Revised Meeting Model; add time field. Backend Design; signup, signin, and signout to User model. Implmentation Plan; Profile& Rooms to Sprint 3,4. Clubs to 4,5. 
-    -Rev 1.2 Add User Backend API for profile edit, profile image upload, and check signin.
+    -Rev. 1.1 2021-10-30 Revised Meeting Model; add time field. Backend Design; signup, signin, and signout to User model. Implmentation Plan; Profile& Rooms to Sprint 3,4. Clubs to 4,5. 
+    -Rev. 1.2 2021-11-12 Add User Backend API for profile edit, profile image upload, and check signin.
 
 # Members
 Kang HwiHyun.   
