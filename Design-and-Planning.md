@@ -4,6 +4,7 @@
     -Rev. 1.0 2021-10-24 - initial version
     -Rev. 1.0.1 -Revision on minor typo
     -Rev. 1.1 Revised Meeting Model; add time field. Backend Design; signup, signin, and signout to User model. Implmentation Plan; Profile& Rooms to Sprint 3,4. Clubs to 4,5. 
+    -Rev 1.2 Add User Backend API for profile edit, profile image upload, and check signin.
 
 # Members
 Kang HwiHyun.   
@@ -404,10 +405,12 @@ delete_room(host_id:integer) -> Promise<boolean> : call Backend room API and del
 Based on the MVC architecture above, we designed our RESTful API as shown below.
 |**model**|**api**|**get**|**post**|**put**|**delete**|
 |---|---|---|---|---|---|
-|**user**|/user/signup||create new user|||
-||/user/signin||login|||
-||/user/signout|log out||||
-||/user/:id|get a specific user info||||
+|**user**|/user/sign_up||create new user|||
+||/user/sign_in||login|||
+||/user/sign_out|log out||||
+||/user/check_signin|check whether the user is logged in||||
+||/user/:id|get a specific user info||update user's profile||
+||/user/:id/profile|get a specific user's profile image||update user's profile image||
 |**Meeting**|/meeting|get a whole meetings list|create a new meeting|||
 ||/meeting/:id|get a specific meeting info||edit the meeting|delete the meeting|
 ||/meeting/:id/toggle|||join or quit the meeting||
