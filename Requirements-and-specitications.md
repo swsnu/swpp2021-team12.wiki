@@ -9,6 +9,7 @@
     Rev. 1.1 2021-10-24 - Updated UI
     Rev. 1.2 2021-10-30 - Updated Sign in & up user story; Maintaining session. Blocking user not signed_in
                           Created Quit meeting user story; QUIT the meeting already joined
+    Rev. 1.3 2021-11-12 - Add My Profile & Edit story; 
 
 # Customer
 
@@ -150,6 +151,42 @@ The day changed to be not available before the user sends a request.
 When the user clicks on the available day on the calendar, input request content and select the time, then the user should send a request to the room owner.   
 Given an input comment, when the user clicks on the “CONFIRM” button, then the comment should be posted.   
 When the user clicks on the “DELETE” button, then the comment should be deleted.   
+```
+```
+Feature: Take a look for my profile - Sprint 3   
+Actors: User who want to see ones profile     
+Precondition:    
+The user must be logged in.     
+Trigger: The host clicks on the "My Page" button on the header.        
+Scenario:      
+The user can only see the profile.     
+Profile consists of name, email ,self intro, photo.     
+Exception:      
+The user is not logged in(or expired)   
+Acceptance Test:   
+The user must be logged in properly.   
+When the user clicks on the “My Page” button on the header    
+Then the user should see ones profile.       
+```
+```
+Feature: Edit my profile - Sprint 3   
+Actors: User who want to edit ones profile     
+Precondition:    
+The user must be logged in.     
+Trigger: The host clicks on the "Edit" button in the my page.        
+Scenario:      
+The user can see the profile with default value.       
+Profile consists of name, email ,self intro, photo.
+Photo and self intro are not set initially.     
+Exception:      
+The user is not logged in(or expired)
+The user tries to upload wrong photo   
+Acceptance Test:   
+The user must be logged in properly.   
+When the user upload proper image(png/jpg/jpeg under 3MB)    
+Then the user should see the image uploaded.
+When the user click confirm button
+Then the user should go back to My Page and see modified profile
 ```
 ```
 Feature: Create Meeting - Sprint 2   
