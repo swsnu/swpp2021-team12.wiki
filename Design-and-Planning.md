@@ -465,7 +465,7 @@ The list of response codes you should use is as follows:
 - `405` (Method not allowed) : Requested URL does not allow the method of the request.
 
 ### JSON format of response
-** user **
+**user**
 TODO: 휘현
 - POST `/user/sign_up/`: 
 - POST `/user/sign_in/`:
@@ -476,7 +476,7 @@ TODO: 휘현
 - GET `/user/:id/profile/`:
 - PUT `/user/:id/profile/`:
 
-** meeting **
+**meeting**
 - GET `/meeting/`: Response with a JSON having a list of dictionaries for each meeting's `id`, `title`, `content`, `author`, `maxMembers`, and `currentMembers`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`. The value of the `currentMembers` is a list of dictionaries which contains each member's information, same with author's dictionary.
 - POST `/meeting/`: Response with a meeting's id as JSON format.
 - GET `/meeting/:id/`: Response with a JSON having a dictionary for the target meeting's `id`, `title`, `content`, `author`, `maxMembers`, and `currentMembers`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`. The value of the `currentMembers` is a list of dictionaries which contains each member's information, same with author's dictionary.
@@ -485,7 +485,7 @@ TODO: 휘현
 - PUT `/meeting/:id/toggle/`: HttpResponse
 - GET `/meeting/joined/`: Response with a JSON having a list of dictionaries for each joined meeting's `id`, `title`, `content`, `author`, `maxMembers`, and `currentMembers`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`. The value of the `currentMembers` is a list of dictionaries which contains each member's information, same with author's dictionary.
 
-** club **
+**club**
 TODO: 승빈
 - GET `/club/`:
 - POST `/club/`:
@@ -495,7 +495,7 @@ TODO: 승빈
 - GET `/club/leader/:leader_id/`:
 - GET `/club/user/:user_id/`:
 
-** room **
+**room**
 TODO: 준오
 - POST `/room/`:
 - GET `/room/:id/`:
@@ -503,28 +503,28 @@ TODO: 준오
 - PUT `/room/host/:host_id/`:
 - DELETE `/room/host/:host_id/`:
 
-** photo **
+**photo**
 TODO: 휘현
 - POST `/photo/`:
 - GET `/photo/:id/`:
 - PUT `/photo/:id/`:
 - DELETE `/photo/:id/`:
 
-** comment **
+**comment**
 - POST `/comment/`: HttpResponse
 - PUT `/comment/:id/`: HttpResponse
 - DELETE `/comment/:id/`: HttpResponse
 - GET `/comment/room/:room_id/`: Response with a JSON having a list of dictionaries for each filtered comment's `id`, `content`, `articleId`, and `author`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`.
 - GET `/comment/meeting/:meeting_id/`: Response with a JSON having a list of dictionaries for each filtered comment's `id`, `content`, `articleId`, and `author`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`.
 
-** request to club **
+**request to club**
 - POST `/request_to_club/`:
 - GET `/request_to_club/user/:user_id/`
 - DELETE `/request_to_club/user/:user_id/`
 - GET `/request_to_club/club/:club_id/`
 - DELETE `/request_to_club/club/:club_id/`
 
-** request to room **
+**request to room**
 - POST `/request_to_room/`:
 - GET `/request_to_room/user/:user_id/`
 - DELETE `/request_to_room/user/:user_id/`
