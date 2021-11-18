@@ -405,35 +405,35 @@ delete_room(host_id:integer) -> Promise<boolean> : call Backend room API and del
 Based on the MVC architecture above, we designed our RESTful API as shown below.
 |**model**|**api**|**get**|**post**|**put**|**delete**|
 |---|---|---|---|---|---|
-|**user**|/user/sign_up||create new user|||
-||/user/sign_in||login|||
-||/user/sign_out|log out||||
-||/user/check_signin|check whether the user is logged in||||
-||/user/:id|get a specific user info||update user's profile||
-||/user/:id/profile|get a specific user's profile image||update user's profile image||
-|**Meeting**|/meeting|get a whole meetings list|create a new meeting|||
-||/meeting/:id|get a specific meeting info||edit the meeting|delete the meeting|
-||/meeting/:id/toggle|||join or quit the meeting||
-||/meeting/author/:author_id|get a meetings list by author||||
-|**Club**|/club|get a whole clubs list|create a new club|||
-||/club/:id|get a specific club info||edit the club info|delete the club|
-||/club/leader/:leader_id|get a specific clubs list info by leader_id||||
-||/club/user/:user_id|get a clubs list by user_id||||
-|**Room**|/room||create a new room|||
-||/room/:id|get a specific room info||||
-||/room/host/:host_id|get a specific room info by host_id||edit the room info|delete the room|
-|**Photo**|/photo||create a new photo|||
-||/photo/:id|get a specific photo||edit the photo|delete the photo|
-|**Comment**|/comment||create a new comment|||
-||/comment/:id|get a specific comment||edit the comment|delete the comment|
-||/comment/room/:room_id|get a room comments list by room_id||||
-||/comment/meeting/:meeting_id|get a meeting comments list by meeting_id||||
-|**RequestToClub**|/requestToClub||create a new user-club pair|||
-||/requestToClub/user/:user_id|get a user-club pairs list by user_id||delete the user-club pair||
-||/requestToClub/club/:club_id|get a user-club pairs list by club_id||delete the user-club pair||
-|**RequestToRoom**|/requestToRoom||create a new user-room pair|||
-||/requestToRoom/user/:user_id|get a user-room pairs list by user_id||delete the user-room pair||
-||/requestToRoom/room/:room_id|get a user-room pairs list by room_id||delete the user-room pair||
+|**user**|```/user/sign_up/```||create new user|||
+||```/user/sign_in/```||login|||
+||```/user/sign_out/```|log out||||
+||```/user/check_signin/```|check whether the user is logged in||||
+||```/user/:id/```|get a specific user info||update user's profile||
+||```/user/:id/profile/```|get a specific user's profile image||update user's profile image||
+|**Meeting**|```/meeting/```|get a whole meetings|create a new meeting|||
+||```/meeting/:id/```|get a specific meeting||edit the meeting|delete the meeting|
+||```/meeting/:id/toggle/```|||join or quit the meeting||
+||```/meeting/joined/```|get filtered meetings where current user is joining||||
+|**Club**|```/club/```|get a whole clubs list|create a new club|||
+||```/club/:id/```|get a specific club info||edit the club info|delete the club|
+||```/club/leader/:leader_id/```|get a specific clubs list info by leader_id||||
+||```/club/user/:user_id/```|get a clubs list by user_id||||
+|**Room**|```/room/```||create a new room|||
+||```/room/:id/```|get a specific room info||||
+||```/room/host/:host_id/```|get a specific room info by host_id||edit the room info|delete the room|
+|**Photo**|```/photo/```||create a new photo|||
+||```/photo/:id/```|get a specific photo||edit the photo|delete the photo|
+|**Comment**|```/comment/```||create a new comment|||
+||```/comment/:id/```|get a specific comment||edit the comment|delete the comment|
+||```/comment/room/:room_id/```|get a room comments list by room_id||||
+||```/comment/meeting/:meeting_id/```|get a meeting comments list by meeting_id||||
+|**RequestToClub**|```/requestToClub/```||create a new user-club pair|||
+||```/requestToClub/user/:user_id/```|get a user-club pairs list by user_id||delete the user-club pair||
+||```/requestToClub/club/:club_id/```|get a user-club pairs list by club_id||delete the user-club pair||
+|**RequestToRoom**|```/requestToRoom/```||create a new user-room pair|||
+||```/requestToRoom/user/:user_id/```|get a user-room pairs list by user_id||delete the user-room pair||
+||```/requestToRoom/room/:room_id/```|get a user-room pairs list by room_id||delete the user-room pair||
 
 
 # Implementation Plan
