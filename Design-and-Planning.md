@@ -232,10 +232,9 @@ onClickBackButton() : redirect to Main Page.
 5. Meeting Detail Page(‘/meeting/:id’).   
 onClickEditButton() : redirect to Meeting Edit page.   
 onClickDeleteButton() : pop-up the check window and if clicked yes, call ‘/api/meeting/:id’ delete.   
-onClickAuthorNameButton() :     
+onClickUser() : show the user information    
 onClickConfirmButton() : call ‘/api/comment’ post.   
-onClickJoinButton() : call ‘/api/meeting/:id’ put.   
-onClickCancelButton() : call ‘/api/meeting/:id’ put.   
+onClickToggleButton(joinOrQuit: int) : call ‘/api/meeting/:id/toggle’ put.    
 onClickBackButton() : redirect to Meeting List page.   
 
 6. Meeting Create Page(‘/meeting/create’).   
@@ -333,7 +332,7 @@ onClickBackButton() : redirect to Main Page.
 
 ### Subcomponents
 
-1. Header.   
+1. Header.  
 onClickLogOutButton() : logout by calling user API.   
 onClickLogoButton() : redirect to Main Page.   
 onClickMyPageButton() : redirect to My Profile Page.   
@@ -402,39 +401,135 @@ delete_room(host_id:integer) -> Promise<boolean> : call Backend room API and del
 
 
 ## Backend Design
+### REST API
 Based on the MVC architecture above, we designed our RESTful API as shown below.
-|**model**|**api**|**get**|**post**|**put**|**delete**|
-|---|---|---|---|---|---|
-|**user**|```/user/sign_up/```||create new user|||
-||```/user/sign_in/```||login|||
-||```/user/sign_out/```|log out||||
-||```/user/check_signin/```|check whether the user is logged in||||
-||```/user/:id/```|get a specific user info||update user's profile||
-||```/user/:id/profile/```|get a specific user's profile image||update user's profile image||
-|**Meeting**|```/meeting/```|get a whole meetings|create a new meeting|||
-||```/meeting/:id/```|get a specific meeting||edit the meeting|delete the meeting|
-||```/meeting/:id/toggle/```|||join or quit the meeting||
-||```/meeting/joined/```|get filtered meetings where current user is joining||||
-|**Club**|```/club/```|get a whole clubs list|create a new club|||
-||```/club/:id/```|get a specific club info||edit the club info|delete the club|
-||```/club/leader/:leader_id/```|get a specific clubs list info by leader_id||||
-||```/club/user/:user_id/```|get a clubs list by user_id||||
-|**Room**|```/room/```||create a new room|||
-||```/room/:id/```|get a specific room info||||
-||```/room/host/:host_id/```|get a specific room info by host_id||edit the room info|delete the room|
-|**Photo**|```/photo/```||create a new photo|||
-||```/photo/:id/```|get a specific photo||edit the photo|delete the photo|
-|**Comment**|```/comment/```||create a new comment|||
-||```/comment/:id/```|get a specific comment||edit the comment|delete the comment|
-||```/comment/room/:room_id/```|get a room comments list by room_id||||
-||```/comment/meeting/:meeting_id/```|get a meeting comments list by meeting_id||||
-|**RequestToClub**|```/requestToClub/```||create a new user-club pair|||
-||```/requestToClub/user/:user_id/```|get a user-club pairs list by user_id||delete the user-club pair||
-||```/requestToClub/club/:club_id/```|get a user-club pairs list by club_id||delete the user-club pair||
-|**RequestToRoom**|```/requestToRoom/```||create a new user-room pair|||
-||```/requestToRoom/user/:user_id/```|get a user-room pairs list by user_id||delete the user-room pair||
-||```/requestToRoom/room/:room_id/```|get a user-room pairs list by room_id||delete the user-room pair||
+|**model**        |**api**|**get**|**post**|**put**|**delete**|
+|-----------------|---|---|---|---|---|
+|**user**         |`/user/sign_up/`||create new user|||
+|                 |`/user/sign_in/`||login|||
+|                 |`/user/sign_out/`|log out||||
+|                 |`/user/check_signin/`|check whether the user is logged in||||
+|                 |`/user/:id/`|get a specific user info||update user's profile||
+|                 |`/user/:id/profile/`|get a specific user's profile image||update user's profile image||
+|**Meeting**      |`/meeting/`|get a whole meetings|create a new meeting|||
+|                 |`/meeting/:id/`|get a specific meeting||edit the meeting|delete the meeting|
+|                 |`/meeting/:id/toggle/`|||join or quit the meeting||
+|                 |`/meeting/joined/`|get filtered meetings where current user is joining||||
+|**Club**         |`/club/`|get a whole clubs list|create a new club|||
+|                 |`/club/:id/`|get a specific club info||edit the club info|delete the club|
+|                 |`/club/leader/:leader_id/`|get a specific clubs list info by leader_id||||
+|                 |`/club/user/:user_id/`|get a clubs list by user_id||||
+|**Room**         |`/room/`||create a new room|||
+|                 |`/room/:id/`|get a specific room info||||
+|                 |`/room/host/:host_id/`|get a specific room info by host_id||edit the room info|delete the room|
+|**Photo**        |`/photo/`||create a new photo|||
+|                 |`/photo/:id/`|get a specific photo||edit the photo|delete the photo|
+|**Comment**      |`/comment/`||create a new comment|||
+|                 |`/comment/:id/`|||edit the comment|delete the comment|
+|                 |`/comment/room/:room_id/`|get a room comments list by room_id||||
+|                 |`/comment/meeting/:meeting_id/`|get a meeting comments list by meeting_id||||
+|**RequestToClub**|`/request_to_club/`||create a new user-club pair|||
+|                 |`/request_to_club/user/:user_id/`|get a user-club pairs list by user_id|delete the user-club pair|||
+|                 |`/request_to_club/club/:club_id/`|get a user-club pairs list by club_id|delete the user-club pair|||
+|**RequestToRoom**|`/request_to_room/`||create a new user-room pair|||
+|                 |`/request_to_room/user/:user_id/`|get a user-room pairs list by user_id|delete the user-room pair|||
+|                 |`/request_to_room/room/:room_id/`|get a user-room pairs list by room_id|delete the user-room pair|||
 
+### JSON format of request
+POST and PUT requests should contain data using the JSON format in the body of the request.
+
+- User : `{email: string, name: string, password: string}`
+- Meeting : `{title: string, content: string, maxMembers: int}`
+TODO: Access scope, Tag, Location, Time, Photo
+- Club : `{title: string, content: string}`
+- Room : `{title: string, content: string, capacity: int}`
+TODO: Access scope, Calendar object, Location, Photo
+- Photo : `{path: string}`
+- Comment : `{content: string, section: string, articleId: int}`
+- RequestToClub : `{clubId: int}`
+- RequestToRoom : `{roomId: int}`
+
+And the user information will be included in the `request` automatically. You can access it by `request.user`
+
+### HTTP status code of response
+For each API you should respond with the appropriate HTTP response code.
+The list of response codes you should use is as follows:
+
+- `200` (Ok) : Request was responded successfully.
+- `201` (Created) : Request has created new resources successfully.
+- `204` (No Content) : Request was responded successfully but without any content.
+- `400` (Bad Request) : Failed to decode request body or failed to retrieve necessary key-value from json (`KeyError`).
+- `401` (Unauthorized) : Request requires authentication. This should be returned if you are requesting without signing in.
+- `403` (Forbidden) : Request is forbidden. This should be returned if your request tries to modify resources of which you are not the owner.
+- `404` (Not Found) : Requested resource is not found. 
+- `405` (Method not allowed) : Requested URL does not allow the method of the request.
+
+### JSON format of response
+** user **
+TODO: 휘현
+- POST `/user/sign_up/`: 
+- POST `/user/sign_in/`:
+- GET `/user/sign_out/`:
+- GET `/user/check_signin/`:
+- GET `/user/:id/`:
+- PUT `/user/:id/`:
+- GET `/user/:id/profile/`:
+- PUT `/user/:id/profile/`:
+
+** meeting **
+- GET `/meeting/`: Response with a JSON having a list of dictionaries for each meeting's `id`, `title`, `content`, `author`, `maxMembers`, and `currentMembers`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`. The value of the `currentMembers` is a list of dictionaries which contains each member's information, same with author's dictionary.
+- POST `/meeting/`: Response with a meeting's id as JSON format.
+- GET `/meeting/:id/`: Response with a JSON having a dictionary for the target meeting's `id`, `title`, `content`, `author`, `maxMembers`, and `currentMembers`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`. The value of the `currentMembers` is a list of dictionaries which contains each member's information, same with author's dictionary.
+- PUT `/meeting/:id/`: Update the target meeting. Response with a meeting's id as JSON format.
+- DELETE `/meeting/:id/`: HttpResponse
+- PUT `/meeting/:id/toggle/`: HttpResponse
+- GET `/meeting/joined/`: Response with a JSON having a list of dictionaries for each joined meeting's `id`, `title`, `content`, `author`, `maxMembers`, and `currentMembers`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`. The value of the `currentMembers` is a list of dictionaries which contains each member's information, same with author's dictionary.
+
+** club **
+TODO: 승빈
+- GET `/club/`:
+- POST `/club/`:
+- GET `/club/:id/`:
+- PUT `/club/:id/`:
+- DELETE `/club/:id/`:
+- GET `/club/leader/:leader_id/`:
+- GET `/club/user/:user_id/`:
+
+** room **
+TODO: 준오
+- POST `/room/`:
+- GET `/room/:id/`:
+- GET `/room/host/:host_id/`:
+- PUT `/room/host/:host_id/`:
+- DELETE `/room/host/:host_id/`:
+
+** photo **
+TODO: 휘현
+- POST `/photo/`:
+- GET `/photo/:id/`:
+- PUT `/photo/:id/`:
+- DELETE `/photo/:id/`:
+
+** comment **
+- POST `/comment/`: HttpResponse
+- PUT `/comment/:id/`: HttpResponse
+- DELETE `/comment/:id/`: HttpResponse
+- GET `/comment/room/:room_id/`: Response with a JSON having a list of dictionaries for each filtered comment's `id`, `content`, `articleId`, and `author`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`.
+- GET `/comment/meeting/:meeting_id/`: Response with a JSON having a list of dictionaries for each filtered comment's `id`, `content`, `articleId`, and `author`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`.
+
+** request to club **
+- POST `/request_to_club/`:
+- GET `/request_to_club/user/:user_id/`
+- DELETE `/request_to_club/user/:user_id/`
+- GET `/request_to_club/club/:club_id/`
+- DELETE `/request_to_club/club/:club_id/`
+
+** request to room **
+- POST `/request_to_room/`:
+- GET `/request_to_room/user/:user_id/`
+- DELETE `/request_to_room/user/:user_id/`
+- GET `/request_to_room/room/:room_id/`
+- DELETE `/request_to_room/room/:room_id/`
 
 # Implementation Plan
  We divided our project into 6 sections ; sign in/up, meetings, clubs, profile and rooms, and map APIs. Definitely sign in/up has the highest priority, followed by meetings, which is our core feature. Since we need Kakao map APIs to make our meetings features, it also has high priority. But to get a developer API key, we need our domain. We will try to get it ASAP.    
