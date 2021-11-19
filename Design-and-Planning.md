@@ -414,14 +414,13 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 |**Meeting**      |`/meeting/`|get a whole meetings|create a new meeting|||
 |                 |`/meeting/:id/`|get a specific meeting||edit the meeting|delete the meeting|
 |                 |`/meeting/:id/toggle/`|||join or quit the meeting||
-|                 |`/meeting/joined/`|get filtered meetings where current user is joining||||
+|                 |`/meeting/joined/`|get a list of meetings where the user joined||||
 |**Club**         |`/club/`|get a whole clubs list|create a new club|||
 |                 |`/club/:id/`|get a specific club info||edit the club info|delete the club|
-|                 |`/club/leader/:leader_id/`|get a specific clubs list info by leader_id||||
-|                 |`/club/user/:user_id/`|get a clubs list by user_id||||
+|                 |`/club/joined/`|get a list of clubs where the user joined||||
 |**Room**         |`/room/`||create a new room|||
 |                 |`/room/:id/`|get a specific room info||||
-|                 |`/room/host/:host_id/`|get a specific room info by host_id||edit the room info|delete the room|
+|                 |`/room/host/`|get a specific room info by host_id||edit the room info|delete the room|
 |**Photo**        |`/photo/`||create a new photo|||
 |                 |`/photo/:id/`|get a specific photo||edit the photo|delete the photo|
 |**Comment**      |`/comment/`||create a new comment|||
@@ -429,11 +428,11 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 |                 |`/comment/room/:room_id/`|get a room comments list by room_id||||
 |                 |`/comment/meeting/:meeting_id/`|get a meeting comments list by meeting_id||||
 |**RequestToClub**|`/request_to_club/`||create a new user-club pair|||
-|                 |`/request_to_club/user/:user_id/`|get a user-club pairs list by user_id|delete the user-club pair|||
-|                 |`/request_to_club/club/:club_id/`|get a user-club pairs list by club_id|delete the user-club pair|||
+|                 |`/request_to_club/user/:user_id/`|get a user-club pairs list by user_id|||delete the user-club pair|
+|                 |`/request_to_club/club/:club_id/`|get a user-club pairs list by club_id||accept or decline the user-club pair||
 |**RequestToRoom**|`/request_to_room/`||create a new user-room pair|||
-|                 |`/request_to_room/user/:user_id/`|get a user-room pairs list by user_id|delete the user-room pair|||
-|                 |`/request_to_room/room/:room_id/`|get a user-room pairs list by room_id|delete the user-room pair|||
+|                 |`/request_to_room/user/:user_id/`|get a user-room pairs list by user_id|||delete the user-room pair|
+|                 |`/request_to_room/room/:room_id/`|get a user-room pairs list of my room||accept or decline the user-room pair||
 
 ### JSON format of request
 POST and PUT requests should contain data using the JSON format in the body of the request.
@@ -492,16 +491,15 @@ TODO: 승빈
 - GET `/club/:id/`:
 - PUT `/club/:id/`:
 - DELETE `/club/:id/`:
-- GET `/club/leader/:leader_id/`:
-- GET `/club/user/:user_id/`:
+- GET `/club/joined/`:
 
 **room**
 TODO: 준오
 - POST `/room/`:
 - GET `/room/:id/`:
-- GET `/room/host/:host_id/`:
-- PUT `/room/host/:host_id/`:
-- DELETE `/room/host/:host_id/`:
+- GET `/room/host/`:
+- PUT `/room/host/`:
+- DELETE `/room/host/`:
 
 **photo**
 TODO: 휘현
@@ -522,14 +520,14 @@ TODO: 휘현
 - GET `/request_to_club/user/:user_id/`
 - DELETE `/request_to_club/user/:user_id/`
 - GET `/request_to_club/club/:club_id/`
-- DELETE `/request_to_club/club/:club_id/`
+- PUT `/request_to_club/club/:club_id/`
 
 **request to room**
 - POST `/request_to_room/`:
 - GET `/request_to_room/user/:user_id/`
 - DELETE `/request_to_room/user/:user_id/`
 - GET `/request_to_room/room/:room_id/`
-- DELETE `/request_to_room/room/:room_id/`
+- PUT `/request_to_room/room/:room_id/`
 
 # Implementation Plan
  We divided our project into 6 sections ; sign in/up, meetings, clubs, profile and rooms, and map APIs. Definitely sign in/up has the highest priority, followed by meetings, which is our core feature. Since we need Kakao map APIs to make our meetings features, it also has high priority. But to get a developer API key, we need our domain. We will try to get it ASAP.    
