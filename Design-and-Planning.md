@@ -288,7 +288,7 @@ onClickBackButton() : redirect to Club List Page.
 onClickClubNameButton() : redirect to Club Detail Page.   
 onClickSearchButton(input:string) : search clubs by the input.    
 
-14. Club Pending Page(‘/club/pending’).   
+14. Club Pending Page(‘/club/:id/pending’).   
 onClickAcceptButton() : accept pending request by calling club API.   
 onClickRefuseButton() : refuse pending request by calling club API.   
 onClickBackButton() : redirect to Club Edit Page.   
