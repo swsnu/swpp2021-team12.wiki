@@ -417,6 +417,7 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 |                 |`/meeting/joined/`|get a list of meetings where the user joined||||
 |**Club**         |`/club/`|get a whole clubs list|create a new club|||
 |                 |`/club/:id/`|get a specific club info||edit the club info|delete the club|
+|                 |`/club/:id/toggle/`|||join or quit the club||
 |                 |`/club/joined/`|get a list of clubs where the user joined||||
 |**Room**         |`/room/`||create a new room|||
 |                 |`/room/:id/`|get a specific room info||||
@@ -491,6 +492,7 @@ TODO: 승빈
 - GET `/club/:id/`:
 - PUT `/club/:id/`:
 - DELETE `/club/:id/`:
+- PUT `/club/:id/toggle/`: HttpResponse
 - GET `/club/joined/`:
 
 **room**
