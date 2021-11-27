@@ -1,10 +1,15 @@
 # Design and Planning
 
 # Document Revision History
-    -Rev. 1.0 2021-10-24 - initial version
-    -Rev. 1.0.1 -Revision on minor typo
-    -Rev. 1.1 2021-10-30 Revised Meeting Model; add time field. Backend Design; signup, signin, and signout to User model. Implmentation Plan; Profile& Rooms to Sprint 3,4. Clubs to 4,5. 
-    -Rev. 1.2 2021-11-12 Add User Backend API for profile edit, profile image upload, and check signin.
+    * Rev. 1.0 2021-10-24 - initial version
+    * Rev. 1.0.1 -Revision on minor typo
+    * Rev. 1.1 2021-10-30 Revised Meeting Model; add time field. Backend Design; signup, signin, and signout to User model. Implmentation Plan; Profile& Rooms to Sprint 3,4. Clubs to 4,5. 
+    * Rev. 1.2 2021-11-12 Add User Backend API for profile edit, profile image upload, and check signin.
+    * Rev. 1.3 2021-11-27
+        1. Update Backend API (delete unnecessary requests)
+        2. Delete Photo model
+        3. Update view (add /:id/ on ClubPendingPage)
+
 
 # Members
 Kang HwiHyun.   
@@ -416,14 +421,11 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 |                 |`/meeting/:id/toggle/`|||join or quit the meeting||
 |                 |`/meeting/joined/`|get a list of meetings where the user joined||||
 |**Club**         |`/club/`|get a whole clubs list|create a new club|||
-|                 |`/club/:id/`|get a specific club info||edit the club info|delete the club|
+|                 |`/club/:id/`|||edit the club info|delete the club|
 |                 |`/club/:id/toggle/`|||join or quit the club||
-|                 |`/club/joined/`|get a list of clubs where the user joined||||
 |**Room**         |`/room/`||create a new room|||
 |                 |`/room/:id/`|get a specific room info||||
 |                 |`/room/host/`|get a specific room info by host_id||edit the room info|delete the room|
-|**Photo**        |`/photo/`||create a new photo|||
-|                 |`/photo/:id/`|get a specific photo||edit the photo|delete the photo|
 |**Comment**      |`/comment/`||create a new comment|||
 |                 |`/comment/:id/`|||edit the comment|delete the comment|
 |                 |`/comment/room/:room_id/`|get a room comments list by room_id||||
@@ -444,7 +446,6 @@ TODO: Access scope, Tag, Location, Time, Photo
 - Club : `{title: string, content: string}`
 - Room : `{title: string, content: string, capacity: int}`
 TODO: Access scope, Calendar object, Location, Photo
-- Photo : `{path: string}`
 - Comment : `{content: string, section: string, articleId: int}`
 - RequestToClub : `{clubId: int}`
 - RequestToRoom : `{roomId: int}`
@@ -466,7 +467,6 @@ The list of response codes you should use is as follows:
 
 ### JSON format of response
 **user**
-TODO: 휘현
 - POST `/user/sign_up/`: 
 - POST `/user/sign_in/`:
 - GET `/user/sign_out/`:
@@ -486,29 +486,18 @@ TODO: 휘현
 - GET `/meeting/joined/`: Response with a JSON having a list of dictionaries for each joined meeting's `id`, `title`, `content`, `author`, `maxMembers`, and `currentMembers`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`. The value of the `currentMembers` is a list of dictionaries which contains each member's information, same with author's dictionary.
 
 **club**
-TODO: 승빈
-- GET `/club/`:
-- POST `/club/`:
-- GET `/club/:id/`:
-- PUT `/club/:id/`:
-- DELETE `/club/:id/`:
+- GET `/club/`: Response with a JSON having a list of dictionaries for each meeting's `id`, `title`, `content`, `author`, and `members`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`. The value of the `members` is a list of dictionaries which contains each member's information, same with author's dictionary.
+- POST `/club/`: HttpResponse
+- PUT `/club/:id/`: HttpResponse
+- DELETE `/club/:id/`: HttpResponse
 - PUT `/club/:id/toggle/`: HttpResponse
-- GET `/club/joined/`:
 
 **room**
-TODO: 준오
 - POST `/room/`:
 - GET `/room/:id/`:
 - GET `/room/host/`:
 - PUT `/room/host/`:
 - DELETE `/room/host/`:
-
-**photo**
-TODO: 휘현
-- POST `/photo/`:
-- GET `/photo/:id/`:
-- PUT `/photo/:id/`:
-- DELETE `/photo/:id/`:
 
 **comment**
 - POST `/comment/`: HttpResponse
