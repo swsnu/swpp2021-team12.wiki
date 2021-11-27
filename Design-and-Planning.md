@@ -467,14 +467,15 @@ The list of response codes you should use is as follows:
 
 ### JSON format of response
 **user**
-- POST `/user/sign_up/`: 
-- POST `/user/sign_in/`:
-- GET `/user/sign_out/`:
-- GET `/user/check_signin/`:
-- GET `/user/:id/`:
-- PUT `/user/:id/`:
-- GET `/user/:id/profile/`:
-- PUT `/user/:id/profile/`:
+- POST `/user/sign_up/`: Response with a JSON having user's id. 
+- POST `/user/sign_in/`: Response with a JSON having user's id.
+- GET `/user/sign_out/`: HTTPResponse 204.
+- GET `/user/check_signin/`: HTTPResponse 200.
+- GET `/user/:id/`: Response with a JSON dictionary having user's name, email, intro.
+- PUT `/user/:id/`: HTTPResponse 200
+- GET `/user/:id/profile/`: Response with a profile image. 
+- POST `/user/:id/profile/`: HTTPResponse 200
+- DELETE `/user/:id/profile/`: HTTPResponse 200
 
 **meeting**
 - GET `/meeting/`: Response with a JSON having a list of dictionaries for each meeting's `id`, `title`, `content`, `author`, `maxMembers`, and `currentMembers`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`. The value of the `currentMembers` is a list of dictionaries which contains each member's information, same with author's dictionary.
