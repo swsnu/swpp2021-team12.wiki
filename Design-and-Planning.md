@@ -6,7 +6,7 @@
     * Rev. 1.1 2021-10-30 Revised Meeting Model; add time field. Backend Design; signup, signin, and signout to User model. Implmentation Plan; Profile& Rooms to Sprint 3,4. Clubs to 4,5. 
     * Rev. 1.2 2021-11-12 Add User Backend API for profile edit, profile image upload, and check signin.
     * Rev. 1.3 2021-11-27
-        1. Update Backend API (delete unnecessary requests)
+        1. Update Backend API (delete unnecessary requests, add room responses)
         2. Delete Photo model
         3. Update view (add /:id/ on ClubPendingPage)
 
@@ -494,11 +494,11 @@ The list of response codes you should use is as follows:
 - PUT `/club/:id/toggle/`: HttpResponse
 
 **room**
-- POST `/room/`:
-- GET `/room/:id/`:
-- GET `/room/host/`:
-- PUT `/room/host/`:
-- DELETE `/room/host/`:
+- POST `/room/`: HttpResponse
+- GET `/room/:id/`: Response with a JSON having a dictionary for the target room's 'id', 'title', 'description', 'capacity', 'address', 'host_id', 'dates'. The value of 'dates' is a list of the text.
+- GET `/room/host/`: Response with a JSON having a dictionary for the target room's 'id', 'title', 'description', 'capacity', 'address', 'host_id', 'dates'. The value of 'dates' is a list of the text.
+- PUT `/room/host/`: HttpResponse
+- DELETE `/room/host/`: HttpResponse
 
 **comment**
 - POST `/comment/`: HttpResponse
