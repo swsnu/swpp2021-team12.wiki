@@ -136,12 +136,6 @@ A user can search clubs by keyword.
 A user can access the details of the club by clicking the title of the club.    
 A user can go back to the Main Page by clicking the “BACK” button.    
 
-14. Club Pending Page(‘/club/pending’).   
-Show the list of users who requested to join the club.    
-A user can see the simple information on the pop-up of the user by clicking the user.    
-A user can accept the request by clicking the “Accept” button, or refuse it by clicking the “Refuse” button.    
-A user can go back to Club Edit Page by Clicking “Back” button.   
-
 15. My Profile Page(‘/mypage’).   
 Show the photo, name, email, and self-introduction.   
 By clicking the “PROFILE” button and “MY ROOM” on the sidebar, a user can go to My Profile Page and My Room Page each. This is common for all ‘/mypage/…’.     
@@ -268,13 +262,7 @@ onClickClubEditButton(): redirect to Club Edit page.
 onClickClubDetailButton(): redirect to Club Detail page.   
 onClickSearchButton(): redirect to Club Search Page.   
 onClickCreateButton(): redirect to Club Create Page.   
-onClickBackButton() : redirect to Main Page.   
-
-10. Club Detail Page(‘/club/:id’).   
-onClickMemberNameButton(userId: integer) : pop-up the selected user’s profile.   
-onClickJoinButton() : make a pending request by calling club API.   
-onClickQuitButton() : pop-up confirm message, quit the club and redirect to Club List Page.   
-onClickBackButton() : redirect to Club List Page.   
+onClickBackButton() : redirect to Main Page.     
 
 11. Club Create Page(‘/club/create’).   
 onClickConfirmButton() :create club and redirect to Club List Page.    
@@ -423,6 +411,7 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 |**Club**         |`/club/`|get a whole clubs list|create a new club|||
 |                 |`/club/:id/`|||edit the club info|delete the club|
 |                 |`/club/:id/toggle/`|||join or quit the club||
+|                 |`/club/:id/pending/`|get a list of current pending requests||accept or refuse||
 |**Room**         |`/room/`||create a new room|||
 |                 |`/room/:id/`|get a specific room info||||
 |                 |`/room/host/`|get a specific room info by host_id||edit the room info|delete the room|
@@ -430,9 +419,6 @@ Based on the MVC architecture above, we designed our RESTful API as shown below.
 |                 |`/comment/:id/`|||edit the comment|delete the comment|
 |                 |`/comment/room/:room_id/`|get a room comments list by room_id||||
 |                 |`/comment/meeting/:meeting_id/`|get a meeting comments list by meeting_id||||
-|**RequestToClub**|`/request_to_club/`||create a new user-club pair|||
-|                 |`/request_to_club/user/:user_id/`|get a user-club pairs list by user_id|||delete the user-club pair|
-|                 |`/request_to_club/club/:club_id/`|get a user-club pairs list by club_id||accept or decline the user-club pair||
 |**RequestToRoom**|`/request_to_room/`||create a new user-room pair|||
 |                 |`/request_to_room/user/:user_id/`|get a user-room pairs list by user_id|||delete the user-room pair|
 |                 |`/request_to_room/room/:room_id/`|get a user-room pairs list of my room||accept or decline the user-room pair||
@@ -447,7 +433,6 @@ TODO: Access scope, Tag, Location, Time, Photo
 - Room : `{title: string, content: string, capacity: int}`
 TODO: Access scope, Calendar object, Location, Photo
 - Comment : `{content: string, section: string, articleId: int}`
-- RequestToClub : `{clubId: int}`
 - RequestToRoom : `{roomId: int}`
 
 And the user information will be included in the `request` automatically. You can access it by `request.user`
@@ -492,6 +477,8 @@ The list of response codes you should use is as follows:
 - PUT `/club/:id/`: HttpResponse
 - DELETE `/club/:id/`: HttpResponse
 - PUT `/club/:id/toggle/`: HttpResponse
+- GET `/club/:id/pending/`: Response with a JSON having a list of dictionaries for each pending request's `id`, `name`, `email`, and `self_intro`.
+- PUT `/club/:id/pending/`: HttpResponse
 
 **room**
 - POST `/room/`: HttpResponse
@@ -506,13 +493,6 @@ The list of response codes you should use is as follows:
 - DELETE `/comment/:id/`: HttpResponse
 - GET `/comment/room/:room_id/`: Response with a JSON having a list of dictionaries for each filtered comment's `id`, `content`, `articleId`, and `author`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`.
 - GET `/comment/meeting/:meeting_id/`: Response with a JSON having a list of dictionaries for each filtered comment's `id`, `content`, `articleId`, and `author`. The value of the `author` is a dictionary which contains author's `id`, `name`, `email`, and `self_intro`.
-
-**request to club**
-- POST `/request_to_club/`:
-- GET `/request_to_club/user/:user_id/`
-- DELETE `/request_to_club/user/:user_id/`
-- GET `/request_to_club/club/:club_id/`
-- PUT `/request_to_club/club/:club_id/`
 
 **request to room**
 - POST `/request_to_room/`:
